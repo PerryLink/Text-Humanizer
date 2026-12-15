@@ -195,3 +195,34 @@ def test_cleaner_complex_markdown():
     assert "**" not in cleaned
     assert "`" not in cleaned
     assert "print" not in cleaned
+
+
+def test_cleaner_preserves_csharp_headings_in_plain_text():
+    """C#/F# 等普通文本不应被标题规则删除。"""
+    cleaner = TextCleaner()
+    assert cleaner.clean("C# and F# are languages") == "C# and F# are languages"
+
+
+def test_cleaner_preserves_snake_case_identifiers():
+    """下划线标识符不应被 Markdown 斜体规则改写。"""
+    cleaner = TextCleaner()
+    assert cleaner.clean("use user_id_name here") == "use user_id_name here"
+
+
+def test_cleaner_preserves_urls():
+    """URL 中的下划线/双下划线不应被 Markdown 规则改写。"""
+    cleaner = TextCleaner()
+    assert (
+        cleaner.clean("visit https://example.com/a_b_c")
+        == "visit https://example.com/a_b_c"
+    )
+    assert (
+        cleaner.clean("see https://example.com/__init__/a_b_c")
+        == "see https://example.com/__init__/a_b_c"
+    )
+
+
+def test_cleaner_still_handles_underscore_emphasis():
+    """真正的 Markdown 下划线强调仍应被清理。"""
+    cleaner = TextCleaner()
+    assert cleaner.clean("This is __bold__ and _italic_.") == "This is bold and italic."

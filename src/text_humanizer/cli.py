@@ -6,6 +6,7 @@ from typing import Optional
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 
 from text_humanizer.analyzer import TextAnalyzer
 from text_humanizer.cleaner import TextCleaner
@@ -50,11 +51,11 @@ def main(
         elif file_path:
             path = Path(file_path)
             if not path.exists():
-                console.print(f"[red]Error: File '{file_path}' not found.[/red]")
+                console.print(f"[red]Error: File '{escape(file_path)}' not found.[/red]")
                 raise typer.Exit(1)
 
             if not path.is_file():
-                console.print(f"[red]Error: '{file_path}' is not a file.[/red]")
+                console.print(f"[red]Error: '{escape(file_path)}' is not a file.[/red]")
                 raise typer.Exit(1)
 
             try:
@@ -88,11 +89,15 @@ def main(
         ui = HumanityUI()
         ui.display(results, verbose=verbose)
 
+    except typer.Exit:
+        # Exit exceptions carry the intended exit code and must not be
+        # turned into generic errors.
+        raise
     except KeyboardInterrupt:
         console.print("\n[yellow]Interrupted by user.[/yellow]")
         raise typer.Exit(130)
     except Exception as e:
-        console.print(f"[red]Unexpected error: {e}[/red]")
+        console.print(f"[red]Unexpected error: {escape(str(e))}[/red]")
         if verbose:
             raise
         raise typer.Exit(1)

@@ -69,6 +69,10 @@ The tool uses proven readability algorithms:
 
 3. **AI Word Detection** - Flags common AI-generated words that make text sound robotic
 
+> Note: readability metrics come from `textstat`, which uses NLTK's `cmudict`
+> data. The first analysis may download that data if it is not cached locally;
+> after that the check runs locally.
+
 ### Project Structure
 
 ```
@@ -172,6 +176,9 @@ powershell Get-Clipboard | check-human -
    - 平均超过 25 个单词会被扣分
 
 3. **AI 词汇检测** - 标记使文本听起来像机器人的常见 AI 生成词汇
+
+> 注意：可读性指标由 `textstat` 提供，它使用 NLTK 的 `cmudict` 数据。
+> 如果本地没有缓存，首次分析可能会下载该数据；之后即可本地运行。
 
 ### 项目结构
 

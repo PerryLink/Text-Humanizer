@@ -17,7 +17,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CLI command `check-human`
 - Stdin support for piping text
 - Comprehensive test suite
-- GitHub Actions CI/CD pipeline
 
 ### Features
 - Flesch Reading Ease score calculation
